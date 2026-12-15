@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<title>DailyMart | Everyday Essentials</title>
+<link rel="icon" type="image/png" href="logoo.png">
+<style>
+:root{--ink:#191919;--muted:#737373;--paper:#fff;--bg:#f7f7f5;--line:#e9e9e5;--accent:#d8ff3e;--green:#176b45;--soft:#f0f5e8;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.topbar{background:var(--ink);color:#fff;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.3px}
+header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1320px;margin:auto;padding:15px 24px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;min-width:190px}
+.logo-icon{width:42px;height:42px;border-radius:14px;background:var(--accent);display:grid;place-items:center;font-size:23px}
+.logo h1{font-size:23px;letter-spacing:-1px;font-weight:900}.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.3px;text-transform:uppercase}
+.search-wrap{position:relative;flex:1}.search-wrap span{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:17px}
+.search{width:100%;background:#f5f5f2;border:1px solid transparent;border-radius:13px;padding:13px 16px 13px 43px;outline:none;transition:.2s}.search:focus{background:#fff;border-color:#b5c88a;box-shadow:0 0 0 4px #d8ff3e55}
+.header-actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:white;padding:11px 15px;border-radius:12px;font-weight:750;transition:transform .18s,background .18s}.btn:hover{transform:translateY(-2px)}.btn-dark{background:var(--ink);color:#fff;border-color:var(--ink)}.btn-accent{background:var(--accent);border-color:var(--accent);color:#151515}
+main{max-width:1320px;margin:auto;padding:24px}
+.hero{min-height:390px;border-radius:28px;overflow:hidden;position:relative;display:flex;align-items:center;padding:clamp(25px,5vw,65px);color:#fff;background:linear-gradient(90deg,#111e 0%,#111b 45%,#1112 100%),url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=85') center/cover;margin-bottom:25px}
+.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff40;border-radius:50%;right:8%;top:-120px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08;pointer-events:none}
+.hero-content{max-width:600px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:3px;background:var(--accent)}
+.hero h2{font-size:clamp(36px,5.2vw,66px);line-height:.99;letter-spacing:-2.5px;margin:20px 0}.hero p{max-width:490px;color:#f0f0eb;font-size:15px;line-height:1.8;margin-bottom:25px}.hero .btn{padding:14px 20px;border-radius:13px}
+.hero-pill{position:absolute;z-index:1;right:5%;bottom:30px;background:var(--accent);color:#161616;padding:14px 19px;border-radius:15px;font-size:12px;font-weight:900;transform:rotate(-4deg);box-shadow:0 12px 35px #0003}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:40px}.benefit{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;transition:.2s}.benefit:hover{transform:translateY(-3px);box-shadow:0 10px 28px #00000008}.benefit span{font-size:25px;width:45px;height:45px;display:grid;place-items:center;background:var(--soft);border-radius:13px;flex-shrink:0}.benefit strong{display:block;font-size:13px}.benefit small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:36px 0 18px}.section-head h2{font-size:clamp(24px,3vw,34px);letter-spacing:-1px}.section-head p{color:var(--muted);font-size:13px;margin-top:5px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:2px 0 13px;margin-bottom:10px;scrollbar-width:thin}.category{white-space:nowrap;border:1px solid var(--line);background:#fff;padding:11px 16px;border-radius:999px;color:#555;font-size:12px;font-weight:750;transition:.2s}.category.active,.category:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+#products{scroll-margin-top:100px}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.product{background:#fff;border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:transform .25s,box-shadow .25s;animation:rise .4s both}.product:hover{transform:translateY(-5px);box-shadow:0 16px 35px #0000000d}.product-image{position:relative;background:#f2f3ee;overflow:hidden}.product img{width:100%;height:205px;object-fit:cover;display:block;transition:transform .45s}.product:hover img{transform:scale(1.045)}.product-tag{position:absolute;left:12px;top:12px;background:#fff;border-radius:999px;padding:6px 9px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.6px}
+.product-image,.product h3{cursor:pointer}.product h3:hover{color:var(--green)}
+.product-detail-modal{width:100%;max-width:900px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:24px;padding:24px;box-shadow:0 25px 90px #0004;animation:pop .2s ease}
+.product-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:25px;align-items:start;margin-top:18px}
+.detail-main-image{width:100%;height:340px;object-fit:cover;display:block;background:#f0f3ee;border-radius:17px}
+.detail-category{display:inline-block;background:var(--soft);color:var(--green);padding:6px 10px;border-radius:99px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.8px}
+.detail-title{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-1px;margin:13px 0 8px}.detail-price{font-size:27px;font-weight:950;margin:15px 0 5px}.detail-size{color:var(--muted);font-size:13px}.detail-description{color:#5d5d56;font-size:13px;line-height:1.8;margin:15px 0 20px}.detail-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.detail-actions .full-btn{flex:1;min-width:150px}.related-title{font-size:21px;letter-spacing:-.5px;margin:28px 0 13px}.related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.related-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;transition:.2s;min-width:0}.related-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px #00000010}.related-card img{display:block;width:100%;height:115px;object-fit:cover;background:#f0f3ee}.related-card div{padding:10px}.related-card strong{font-size:12px;display:block;line-height:1.4;min-height:34px}.related-card small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.related-card button{width:100%;margin-top:8px;border:0;border-radius:8px;background:var(--accent);padding:8px 5px;font-size:11px;font-weight:900}
+@media(max-width:650px){.product-detail-modal{padding:17px;border-radius:19px}.product-detail-layout{grid-template-columns:1fr;gap:17px}.detail-main-image{height:250px}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.related-card img{height:125px}.detail-title{font-size:27px}}
+.product-info{padding:15px}.product-cat{color:var(--muted);text-transform:uppercase;font-size:9px;letter-spacing:1.2px;font-weight:800}.product h3{font-size:15px;margin:7px 0 4px;min-height:22px}.product-size{color:var(--muted);font-size:12px;margin-bottom:15px}.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-size:16px;font-weight:900;letter-spacing:-.3px}.add{border:0;color:#151515;background:var(--accent);border-radius:10px;padding:10px 13px;font-size:12px;font-weight:900;transition:.2s}.add:hover{background:#c7ed2e;transform:scale(1.03)}.qty{display:flex;align-items:center;gap:10px;border:1px solid #d9e5bb;background:#f8fce9;border-radius:10px;overflow:hidden;color:#222}.qty button{border:0;background:var(--accent);color:#171717;width:31px;height:34px;font-weight:900;font-size:17px}.qty span{font-weight:900;min-width:10px;text-align:center}
+.cart-section{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;margin-top:48px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:21px;padding:25px}.panel h2{font-size:22px;letter-spacing:-.6px;margin-bottom:7px}.muted{color:var(--muted);font-size:12px;line-height:1.7}.cart-item{display:flex;gap:13px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.cart-item img{width:65px;height:65px;object-fit:cover;border-radius:12px;background:#f3f4ef}.cart-details{flex:1;min-width:0}.cart-details strong{font-size:13px;display:block;margin-bottom:5px}.cart-details small{color:var(--muted);font-size:11px}.cart-right{text-align:right;font-size:12px}.remove{color:#c0392b;border:0;background:none;margin-top:7px;font-size:11px;font-weight:800}.summary-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;font-size:13px}.total{border-top:1px solid var(--line);font-size:18px;font-weight:900;margin-top:8px;padding-top:18px}.note{background:#f5f8e9;padding:13px;border-radius:12px;color:#49572a;font-size:11px;line-height:1.7;margin:14px 0}.full-btn{width:100%;border:0;border-radius:12px;padding:15px;background:var(--ink);color:white;font-weight:850;transition:.2s}.full-btn:hover{background:#333;transform:translateY(-1px)}.full-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.empty{text-align:center;padding:32px 10px;color:var(--muted);line-height:1.8;font-size:13px}
+footer{background:#171717;color:white;padding:40px 24px;margin-top:55px}.footer-inner{max-width:1320px;margin:auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.footer-inner h3{margin-bottom:7px}.footer-inner p{color:#c3c3bd;font-size:12px;line-height:1.8}
+.modal-bg{display:none;position:fixed;inset:0;z-index:100;background:#0009;backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:15px}.modal-bg.open{display:flex}.modal{width:100%;max-width:460px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:23px;padding:25px;box-shadow:0 25px 90px #0003;animation:pop .2s ease}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.modal-head h2{font-size:24px;letter-spacing:-.7px}.close{border:0;border-radius:50%;background:#f1f1ed;width:36px;height:36px;font-size:22px}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:20px 0;background:#f3f3ef;padding:5px;border-radius:12px}.auth-tab{padding:11px;border:0;border-radius:9px;background:transparent;font-weight:800;color:var(--muted)}.auth-tab.active{background:#fff;color:#111;box-shadow:0 1px 5px #0000000e}
+.field{margin-top:15px}.field label{display:block;font-size:12px;font-weight:850;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #deded8;border-radius:11px;outline:none;background:white}.field input:focus,.field textarea:focus,.field select:focus{border-color:#9dbb4c;box-shadow:0 0 0 3px #d8ff3e45}.password-wrap{display:flex;border:1px solid #deded8;border-radius:11px;overflow:hidden}.password-wrap input{border:0;min-width:0}.password-wrap button{border:0;background:#f3f3ef;padding:0 12px;font-size:11px;font-weight:800}.password-wrap:focus-within{border-color:#9dbb4c}.auth-submit{margin-top:20px}.auth-foot{font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px}.account-card{display:none;margin:0 0 20px;background:#f1f7df;border-radius:15px;padding:15px}.account-card.show{display:flex;align-items:center;justify-content:space-between;gap:10px}.account-card strong{color:#1a4d32}.account-card small{display:block;color:var(--muted);margin-top:4px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,100px);background:#171717;color:#fff;border-radius:12px;padding:13px 20px;z-index:200;transition:.3s;max-width:90%;text-align:center;font-size:12px;box-shadow:0 10px 35px #0003}.toast.show{transform:translate(-50%,0)}.hidden{display:none!important}.location-btn{width:100%;margin-top:10px;border-color:#b9d47a;color:#234d2d;background:#f8fce9}.location-status{display:block;margin-top:8px}.mobile-cart{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@media(max-width:1000px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.benefits{grid-template-columns:repeat(2,1fr)}.logo{min-width:auto}.hero-pill{right:3%}.cart-section{grid-template-columns:1fr}}
+@media(max-width:650px){.topbar{font-size:10px}.header-inner{padding:11px 13px;flex-wrap:wrap;gap:10px}.logo{flex:1}.logo h1{font-size:20px}.logo-icon{width:37px;height:37px}.logo small{display:none}.search-wrap{order:3;flex-basis:100%}.header-actions{gap:5px}.btn{padding:9px 10px;font-size:11px}main{padding:14px 12px}.hero{padding:27px 21px;min-height:340px;border-radius:21px;background-position:58% center}.hero h2{font-size:43px;letter-spacing:-1.8px}.hero p{font-size:13px}.hero-pill{font-size:10px;right:15px;bottom:15px;padding:10px 12px}.benefits{gap:8px;margin-bottom:30px}.benefit{padding:11px;gap:9px;border-radius:13px}.benefit span{width:36px;height:36px;font-size:20px}.benefit strong{font-size:11px}.benefit small{font-size:10px}.section-head{margin-top:27px}.section-head h2{font-size:25px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{border-radius:15px}.product img{height:150px}.product-info{padding:11px}.product h3{font-size:13px;min-height:35px}.product-size{font-size:11px;margin-bottom:12px}.price{font-size:14px}.add{padding:9px 10px;font-size:11px}.qty{gap:7px}.qty button{width:27px;height:31px}.panel{padding:17px;border-radius:17px}.cart-item img{width:50px;height:50px}.footer-inner{display:grid;grid-template-columns:1fr 1fr}.footer-inner>div:first-child{grid-column:1/-1}.modal{padding:20px}.mobile-cart{display:block;position:fixed;bottom:12px;left:12px;right:12px;z-index:15;box-shadow:0 8px 30px #0002;border-radius:15px}.mobile-cart button{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--accent);border:0;border-radius:15px;padding:14px 17px;font-weight:900}.mobile-cart.hide{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar">✦ YOUR NEIGHBOURHOOD STORE &nbsp;·&nbsp; GROCERIES, STATIONERY & DAILY ESSENTIALS</div>
+<header><div class="header-inner">
+<a href="#" class="logo"><div class="logo-icon">🛍️</div><div><h1>DailyMart</h1><small>Everyday made easy</small></div></a>
+<div class="search-wrap"><span>⌕</span><input class="search" id="search" placeholder="Search products, stationery, groceries..." aria-label="Search products"></div>
+<div class="header-actions"><button class="btn" id="accountButton" onclick="openAuth()">♙ Login</button><button class="btn btn-dark" onclick="scrollCart()">Cart <span id="cartCount">0</span></button></div>
+</div></header>
+<main>
+<div class="account-card" id="accountCard"><div>Welcome back, <strong id="welcomeName">Customer</strong><small id="welcomeEmail"></small></div><button class="btn" onclick="logout()">Log out</button></div>
+<section class="hero"><div class="hero-content"><span class="eyebrow">Your everyday shopping partner</span><h2>Little things.<br>Big convenience.</h2><p>From notebooks and pens to groceries, snacks and home essentials — find your daily favourites in one simple place.</p><button class="btn btn-accent" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore products ↗</button></div><div class="hero-pill">GOOD THINGS, EVERY DAY ✳</div></section>
+<div class="benefits">
+<div class="benefit"><span>🥬</span><div><strong>Daily groceries</strong><small>Everyday essentials</small></div></div>
+<div class="benefit"><span>✏️</span><div><strong>Stationery picks</strong><small>School & office</small></div></div>
+<div class="benefit"><span>💬</span><div><strong>Easy WhatsApp order</strong><small>Order directly with us</small></div></div>
+<div class="benefit"><span>📍</span><div><strong>Local convenience</strong><small>Share your delivery location</small></div></div>
+</div>
+<section id="products"><div class="section-head"><div><h2>Find your favourites</h2><p>Everyday essentials, just a few clicks away.</p></div><span class="muted" id="resultCount"></span></div>
+<div class="categories" id="categories">
+<button class="category active" data-cat="All">✦ All products</button><button class="category" data-cat="Groceries">🌾 Groceries</button><button class="category" data-cat="Stationery">✏️ Stationery</button><button class="category" data-cat="Snacks">🍪 Snacks</button><button class="category" data-cat="Beverages">🥤 Beverages</button>
+</div><div class="products" id="productGrid"></div></section>
+<section class="cart-section" id="cart">
+<div class="panel"><h2>Your shopping bag <span style="font-size:18px">🛒</span></h2><p class="muted">Check your items before placing an order.</p><div id="cartItems"></div></div>
+<div class="panel"><h2>Order summary</h2><div class="summary-row"><span>Items subtotal</span><strong id="subtotal">₹0</strong></div><div class="summary-row"><span>Delivery charge</span><strong>To be confirmed</strong></div><div class="summary-row total"><span>Estimated total</span><strong id="grandTotal">₹0</strong></div><div class="note">Delivery fees, stock availability and final prices will be confirmed by the store on WhatsApp.</div><button class="full-btn" id="checkoutBtn" onclick="checkout()" disabled>Continue to checkout ↗</button><p class="muted" style="margin-top:10px">Your order will open in the store's WhatsApp chat. Tap Send in WhatsApp to place it.</p></div>
+</section>
+</main>
+<div class="mobile-cart hide" id="mobileCart"><button onclick="scrollCart()"><span>🛒 View bag · <span id="mobileCount">0</span> items</span><span id="mobileTotal">₹0 →</span></button></div>
+<footer><div class="footer-inner"><div><h3>🛍️ DailyMart</h3><p>Everyday essentials, made easy.</p></div><div><h3>Need help?</h3><p>Place your order through WhatsApp.<br>We’ll confirm availability and delivery details.</p></div><div><p>© <span id="year"></span> DailyMart. All rights reserved.</p><p>Simple shopping for everyday life.</p></div></div></footer>
+<div class="modal-bg" id="authModal"><div class="modal"><div class="modal-head"><h2 id="authHeading">Welcome back!</h2><button class="close" onclick="closeAuth()" aria-label="Close">×</button></div><p class="muted" id="authDescription">Log in using your registered mobile number.</p>
+<div class="auth-tabs"><button class="auth-tab active" id="loginTab" onclick="setAuthMode('login')">Login</button><button class="auth-tab" id="signupTab" onclick="setAuthMode('signup')">Create account</button></div>
+<form id="authForm"><div class="field hidden" id="nameField"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Enter your full name"></div>
+<div class="field" id="phoneField"><label for="phone">Mobile number *</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Enter your 10-digit mobile number" required></div>
+<div class="field hidden" id="emailField"><label for="email">Email address (optional)</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required><button type="button" onclick="togglePassword('password',this)">Show</button></div></div>
+<div class="field hidden" id="confirmField"><label for="confirmPassword">Confirm password</label><div class="password-wrap"><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter password again"><button type="button" onclick="togglePassword('confirmPassword',this)">Show</button></div></div>
+<button class="full-btn auth-submit" id="authSubmit" type="submit">Login</button></form>
+<p class="auth-foot">Mobile number is required; email is optional. This demo stores account details in this browser and does not verify mobile ownership with OTP.</p></div></div>
+<div class="modal-bg" id="checkoutModal"><div class="modal"><div class="modal-head"><h2>Delivery details</h2><button class="close" onclick="closeCheckout()" aria-label="Close">×</button></div><p class="muted">Enter your details and optionally share your current GPS location. The order and Google Maps link will be prepared in WhatsApp.</p>
+<form id="checkoutForm">
+<div class="field"><label for="customerName">Full name *</label><input id="customerName" required></div>
+<div class="field"><label for="customerPhone">Phone number *</label><input id="customerPhone" type="tel" inputmode="tel" required></div>
+<div class="field"><label for="deliveryType">Order method</label><select id="deliveryType"><option>Home delivery</option><option>Store pickup</option></select></div>
+<div class="field"><label for="address">Delivery address / area <span id="addressRequiredMark">*</span></label><textarea id="address" required autocomplete="street-address" placeholder="House number, street, area and landmark" style="width:100%;min-height:75px;padding:12px;border:1px solid #deded8;border-radius:11px"></textarea><small class="muted" id="addressHelp">Required for home delivery. You can also share your GPS location below.</small><button class="btn location-btn" id="getLocationBtn" type="button">📍 Use my current location</button><small class="muted location-status" id="locationStatus" role="status" aria-live="polite">GPS location has not been added.</small></div>
+<div class="field"><label for="notes">Additional notes</label><textarea id="notes" placeholder="Any special instructions" style="width:100%;min-height:65px;padding:12px;border:1px solid #deded8;border-radius:11px"></textarea></div>
+<button class="full-btn auth-submit" type="submit">Prepare WhatsApp order ↗</button></form></div></div>
+<div class="modal-bg" id="productModal" aria-hidden="true"><div class="product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailName"><div class="modal-head"><div><span class="muted">PRODUCT DETAILS</span><h2 style="margin-top:3px">Explore this item</h2></div><button class="close" onclick="closeProduct()" aria-label="Close product details">×</button></div><div id="productDetailContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const STORE_WHATSAPP="919019209987";
+const products=[
+{id:1,name:"Basmati Rice",cat:"Groceries",size:"1 kg",price:120,img:"photo-1586201375761-83865001e31c"},
+{id:2,name:"Wheat Flour / Atta",cat:"Groceries",size:"1 kg",price:48,img:"photo-1627485937980-221c88ac04f9"},
+{id:3,name:"Cooking Oil",cat:"Groceries",size:"1 litre",price:155,img:"photo-1474979266404-7eaacbcd87c5"},
+{id:4,name:"Sugar",cat:"Groceries",size:"1 kg",price:46,img:"photo-1581441363689-1f3c3c414635"},
+{id:5,name:"Toor Dal",cat:"Groceries",size:"1 kg",price:145,img:"photo-1515543904379-3d757afe72e4"},
+{id:6,name:"Fresh Apples",cat:"Groceries",size:"500 g",price:90,img:"photo-1560806887-1e4cd0b6cbd6"},
+{id:7,name:"Fresh Bananas",cat:"Groceries",size:"6 pieces",price:40,img:"photo-1571771894821-ce9b6c11b08e"},
+{id:8,name:"Tomatoes",cat:"Groceries",size:"500 g",price:30,img:"photo-1546094096-0df4bcaaa337"},
+{id:9,name:"School Notebook",cat:"Stationery",size:"1 notebook",price:45,img:"photo-1531346878377-a5be20888e57"},
+{id:10,name:"Ballpoint Pens",cat:"Stationery",size:"Pack of 5",price:40,img:"photo-1583485088034-697b5bc54ccd"},
+{id:11,name:"Colour Pencils",cat:"Stationery",size:"12 colours",price:85,img:"photo-1513364776144-60967b0f800f"},
+{id:12,name:"Drawing Book",cat:"Stationery",size:"A4 size",price:55,img:"photo-1517842645767-c639042777db"},
+{id:13,name:"Pencil Set",cat:"Stationery",size:"Pack of 10",price:35,img:"photo-1455390582262-044cdead277a"},
+{id:14,name:"Chocolate Biscuits",cat:"Snacks",size:"Family pack",price:35,img:"photo-1499636136210-6f4ee915583e"},
+{id:15,name:"Potato Chips",cat:"Snacks",size:"1 packet",price:30,img:"photo-1566478989037-eec170784d0b"},
+{id:16,name:"Mixed Nuts",cat:"Snacks",size:"200 g",price:150,img:"photo-1508061253366-f7da158b6d46"},
+{id:17,name:"Orange Juice",cat:"Beverages",size:"1 litre",price:110,img:"photo-1600271886742-f049cd451bba"},
+{id:18,name:"Tea Powder",cat:"Beverages",size:"250 g",price:115,img:"photo-1544787219-7f47ccb76574"},
+{id:19,name:"Coffee Powder",cat:"Beverages",size:"200 g",price:140,img:"photo-1559056199-641a0ac8b55e"},
+{id:22,name:"Potatoes",cat:"Groceries",size:"1 kg",price:35,img:"photo-1518977676601-b53f82aba655"},
+{id:23,name:"White Rice",cat:"Groceries",size:"1 kg",price:58,img:"photo-1586201375761-83865001e31c"},
+{id:24,name:"Red Lentils / Masoor Dal",cat:"Groceries",size:"1 kg",price:110,img:"photo-1515543904379-3d757afe72e4"},
+{id:25,name:"Moong Dal",cat:"Groceries",size:"1 kg",price:125,img:"photo-1515543904379-3d757afe72e4"},
+{id:26,name:"Chana Dal",cat:"Groceries",size:"1 kg",price:95,img:"photo-1515543904379-3d757afe72e4"},
+{id:27,name:"Black Pepper",cat:"Groceries",size:"100 g",price:65,img:"photo-1596040033229-a9821ebd058d"},
+{id:28,name:"Turmeric Powder",cat:"Groceries",size:"100 g",price:35,img:"photo-1615485500704-8e990f9900f4"},
+{id:29,name:"Chilli Powder",cat:"Groceries",size:"200 g",price:60,img:"photo-1596040033229-a9821ebd058d"},
+{id:30,name:"Coriander Powder",cat:"Groceries",size:"200 g",price:55,img:"photo-1596040033229-a9821ebd058d"},
+{id:31,name:"Garam Masala",cat:"Groceries",size:"100 g",price:50,img:"photo-1596040033229-a9821ebd058d"},
+{id:32,name:"Salt",cat:"Groceries",size:"1 kg",price:25,img:"photo-1518110925495-5fe2fda0442c"},
+{id:33,name:"Jaggery",cat:"Groceries",size:"500 g",price:45,img:"photo-1587049352851-8d4e89133924"},
+{id:34,name:"Poha / Flattened Rice",cat:"Groceries",size:"500 g",price:40,img:"photo-1586201375761-83865001e31c"},
+{id:35,name:"Vermicelli",cat:"Groceries",size:"400 g",price:45,img:"photo-1556761223-4c4282c73f77"},
+{id:36,name:"Rava / Sooji",cat:"Groceries",size:"500 g",price:35,img:"photo-1627485937980-221c88ac04f9"},
+{id:37,name:"Besan / Gram Flour",cat:"Groceries",size:"500 g",price:55,img:"photo-1627485937980-221c88ac04f9"},
+{id:38,name:"Peanuts",cat:"Groceries",size:"250 g",price:45,img:"photo-1508061253366-f7da158b6d46"},
+{id:39,name:"Cashew Nuts",cat:"Groceries",size:"200 g",price:190,img:"photo-1508061253366-f7da158b6d46"},
+{id:40,name:"Raisins",cat:"Groceries",size:"200 g",price:85,img:"photo-1508061253366-f7da158b6d46"},
+{id:41,name:"Onions",cat:"Groceries",size:"1 kg",price:40,img:"photo-1518977676601-b53f82aba655"},
+{id:42,name:"Carrots",cat:"Groceries",size:"500 g",price:35,img:"photo-1445282768818-728615cc910a"},
+{id:43,name:"Green Chillies",cat:"Groceries",size:"100 g",price:15,img:"photo-1563565375-f3fdfdbefa83"},
+{id:44,name:"Lemons",cat:"Groceries",size:"4 pieces",price:25,img:"photo-1590502593747-42a996133562"},
+{id:45,name:"Coconut",cat:"Groceries",size:"1 piece",price:35,img:"photo-1550828484-8c8f7a9e0d2e"},
+{id:46,name:"Milk",cat:"Beverages",size:"500 ml",price:30,img:"photo-1563636619-e9143da7973b"},
+{id:47,name:"Curd",cat:"Groceries",size:"500 g",price:35,img:"photo-1571212515416-fef01fc43637"},
+{id:48,name:"Butter",cat:"Groceries",size:"100 g",price:58,img:"photo-1589985270826-4b7bb135bc9d"},
+{id:49,name:"Tomato Ketchup",cat:"Groceries",size:"500 g",price:95,img:"photo-1472476443507-c7a5948772fc"},
+{id:50,name:"Instant Noodles",cat:"Snacks",size:"Pack of 4",price:56,img:"photo-1569718212165-3a8278d5f624"},
+{id:51,name:"Oats",cat:"Groceries",size:"500 g",price:85,img:"photo-1517673132405-a56a62b18caf"},
+{id:52,name:"Cornflakes",cat:"Groceries",size:"500 g",price:145,img:"photo-1521483451569-e33803c0330c"},
+{id:53,name:"A4 Copier Paper",cat:"Stationery",size:"500 sheets",price:320,img:"photo-1455390582262-044cdead277a"},
+{id:54,name:"Blue Ballpoint Pen",cat:"Stationery",size:"Pack of 10",price:70,img:"photo-1583485088034-697b5bc54ccd"},
+{id:55,name:"Black Ballpoint Pen",cat:"Stationery",size:"Pack of 5",price:40,img:"photo-1583485088034-697b5bc54ccd"},
+{id:56,name:"Gel Pens",cat:"Stationery",size:"Pack of 5",price:65,img:"photo-1583485088034-697b5bc54ccd"},
+{id:57,name:"HB Pencils",cat:"Stationery",size:"Pack of 10",price:45,img:"photo-1455390582262-044cdead277a"},
+{id:58,name:"Erasers",cat:"Stationery",size:"Pack of 5",price:20,img:"photo-1513364776144-60967b0f800f"},
+{id:59,name:"Pencil Sharpener",cat:"Stationery",size:"Pack of 2",price:20,img:"photo-1455390582262-044cdead277a"},
+{id:60,name:"30 cm Ruler",cat:"Stationery",size:"1 piece",price:15,img:"photo-1455390582262-044cdead277a"},
+{id:61,name:"Geometry Box",cat:"Stationery",size:"1 set",price:95,img:"photo-1455390582262-044cdead277a"},
+{id:62,name:"Exam Pad",cat:"Stationery",size:"1 piece",price:75,img:"photo-1531346878377-a5be20888e57"},
+{id:63,name:"Sticky Notes",cat:"Stationery",size:"Pack of 4",price:60,img:"photo-1455390582262-044cdead277a"},
+{id:64,name:"Highlighter Pens",cat:"Stationery",size:"Pack of 4",price:85,img:"photo-1583485088034-697b5bc54ccd"},
+{id:65,name:"Permanent Marker",cat:"Stationery",size:"1 piece",price:25,img:"photo-1583485088034-697b5bc54ccd"},
+{id:66,name:"Whiteboard Marker",cat:"Stationery",size:"Pack of 2",price:45,img:"photo-1583485088034-697b5bc54ccd"},
+{id:67,name:"Fevicol Glue",cat:"Stationery",size:"100 g",price:45,img:"photo-1513364776144-60967b0f800f"},
+{id:68,name:"Glue Stick",cat:"Stationery",size:"1 piece",price:30,img:"photo-1513364776144-60967b0f800f"},
+{id:69,name:"Scissors",cat:"Stationery",size:"1 piece",price:40,img:"photo-1455390582262-044cdead277a"},
+{id:70,name:"Cello Tape",cat:"Stationery",size:"2 rolls",price:35,img:"photo-1455390582262-044cdead277a"},
+{id:71,name:"Stapler",cat:"Stationery",size:"1 piece",price:65,img:"photo-1455390582262-044cdead277a"},
+{id:72,name:"Staple Pins",cat:"Stationery",size:"Pack of 1000",price:25,img:"photo-1455390582262-044cdead277a"},
+{id:73,name:"Long Notebook",cat:"Stationery",size:"200 pages",price:65,img:"photo-1531346878377-a5be20888e57"},
+{id:74,name:"Practical Record Book",cat:"Stationery",size:"1 book",price:85,img:"photo-1531346878377-a5be20888e57"},
+{id:75,name:"Graph Book",cat:"Stationery",size:"1 book",price:40,img:"photo-1531346878377-a5be20888e57"},
+{id:76,name:"Chart Paper",cat:"Stationery",size:"Pack of 5",price:50,img:"photo-1513364776144-60967b0f800f"},
+{id:77,name:"Craft Paper",cat:"Stationery",size:"Pack of 10",price:65,img:"photo-1513364776144-60967b0f800f"},
+{id:78,name:"Watercolour Set",cat:"Stationery",size:"12 colours",price:95,img:"photo-1513364776144-60967b0f800f"},
+{id:79,name:"Sketch Pens",cat:"Stationery",size:"Pack of 12",price:75,img:"photo-1513364776144-60967b0f800f"},
+{id:80,name:"School Glue and Craft Kit",cat:"Stationery",size:"1 set",price:110,img:"photo-1513364776144-60967b0f800f"}
+];
+let cart={},category="All",search="",authMode="login",currentUser=null,customerLocation=null;
+const $=id=>document.getElementById(id);
+// Image strategy: load the product's configured Unsplash image first. If it fails,
+// try a keyword-based image; if that also fails, show a built-in SVG placeholder.
+// The final placeholder is embedded in this HTML, so the UI never shows a broken icon.
+function productPhoto(product){
+ return fallbackPhoto(product);
+}
+function fallbackPhoto(product){
+ // Product-specific image URLs for products whose generic image IDs were unreliable.
+ if (/turmeric/i.test(product.name)) return "https://shudhiflourmill.in/cdn/shop/files/TurmericPowder1.jpg?v=1736948915";
+ if (/lemon/i.test(product.name)) return "https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=1200&q=85";
+ if (/coconut/i.test(product.name)) return "https://commons.wikimedia.org/wiki/Special:FilePath/Whole_Coconut.jpg?width=1200";
+ return `https://images.unsplash.com/${product.img}?auto=format&fit=crop&w=1200&q=85`;
+}
+function searchedPhoto(product){
+ const name=product.name.toLowerCase();
+ if (/turmeric/i.test(name)) return "https://joshispices.com/products/turmeric-powder-hero.jpg";
+ if (/lemon/i.test(name)) return "https://images.unsplash.com/photo-1513558161293-c99a3e7e1f4a?auto=format&fit=crop&w=1200&q=85";
+ if (/coconut/i.test(name)) return "https://commons.wikimedia.org/wiki/Special:FilePath/Coconut_halves.JPG?width=1200";
+ const rules=[
+  [/rice|poha/,'rice grains food'],[/flour|atta|rava|sooji|besan/,'flour grains bowl'],
+  [/oil/,'cooking oil bottle'],[/sugar/,'white sugar bowl'],[/dal|lentil|moong|chana/,'lentils pulses bowl'],
+  [/apple/,'fresh red apples'],[/banana/,'fresh bananas'],[/tomato/,'fresh tomatoes'],[/potato/,'potatoes vegetables'],
+  [/notebook|record book|graph book|drawing book|exam pad/,'school notebook stationery'],
+  [/pen|marker|highlighter|pencil/,'stationery pens pencils'],[/eraser/,'erasers stationery'],[/sticky notes/,'sticky notes stationery'],
+  [/paper|chart|craft/,'paper sheets stationery'],[/glue/,'glue bottle stationery'],[/scissors/,'scissors stationery'],
+  [/tape/,'adhesive tape stationery'],[/stapler|staple pins/,'stapler office stationery'],[/watercolour|watercolor/,'watercolor paint set'],
+  [/biscuit/,'biscuits cookies snack'],[/chips/,'potato chips snack'],[/nuts|peanuts|cashew|raisins/,'mixed nuts dried fruit'],
+  [/juice/,'orange juice bottle'],[/tea/,'tea leaves tea powder'],[/coffee/,'coffee beans'],[/detergent/,'laundry detergent package'],
+  [/dishwashing/,'dishwashing liquid bottle'],[/pepper/,'black pepper spice'],[/turmeric/,'turmeric powder spice'],
+  [/chilli/,'red chilli powder spice'],[/coriander/,'coriander powder spice'],[/masala/,'spice powder'],[/salt/,'salt crystals bowl'],
+  [/jaggery/,'jaggery blocks'],[/vermicelli|noodles/,'instant noodles packet'],[/onion/,'fresh onions'],[/carrot/,'fresh carrots'],
+  [/lemon/,'fresh lemons'],[/coconut/,'whole coconut'],[/milk/,'milk bottle'],[/curd|yogurt/,'yogurt bowl'],[/butter/,'butter block'],
+  [/ketchup/,'tomato ketchup bottle'],[/oats/,'rolled oats bowl'],[/cornflakes/,'corn flakes cereal bowl']
+ ];
+ const match=rules.find(([pattern])=>pattern.test(name));
+ const query=(match?match[1]:`${product.name} ${product.cat} product`).replace(/[^a-z0-9 ]/gi,'').trim().replace(/\s+/g,',');
+ return `https://loremflickr.com/1200/900/${query}?lock=${product.id}`;
+}
+function placeholderPhoto(product){
+ const emoji=product.cat==="Stationery"?"✏️":product.cat==="Snacks"?"🍪":product.cat==="Beverages"?"🥤":product.cat==="Household"?"🧹":"🛒";
+ const label=String(product.name).replace(/[&<>"']/g,"").slice(0,38);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#f0f5e8"/><circle cx="400" cy="220" r="100" fill="#d8ff3e"/><text x="400" y="250" text-anchor="middle" font-size="100">${emoji}</text><text x="400" y="390" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#191919">${label.replace(/&/g,"and")}</text><text x="400" y="435" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#737373">DailyMart</text></svg>`;
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+function imageError(img,id){
+ const product=getProduct(id);
+ if(!product){img.onerror=null;return;}
+ const step=Number(img.dataset.imageFallbackStep||0);
+ if(step===0){
+  img.dataset.imageFallbackStep="1";
+  img.src=searchedPhoto(product);
+  return;
+ }
+ // Last fallback is a local data-URI, so it does not depend on internet access.
+ img.onerror=null;
+ img.src=placeholderPhoto(product);
+}
+function rupees(n){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(n)}
+function safeText(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function getProduct(id){return products.find(p=>p.id===Number(id))}
+function renderProducts(){
+ const list=products.filter(p=>(category==="All"||p.cat===category)&&(p.name+" "+p.cat+" "+p.size).toLowerCase().includes(search.toLowerCase()));
+ $("resultCount").textContent=`${list.length} items`;
+ if(!list.length){$("productGrid").innerHTML='<div class="empty">No matching products found. Try another search.</div>';return}
+ $("productGrid").innerHTML=list.map(p=>{const qty=cart[p.id]||0;return `<article class="product"><div class="product-image" role="button" tabindex="0" aria-label="View ${safeText(p.name)} details" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${p.id})}"><span class="product-tag">${safeText(p.cat)}</span><img loading="lazy" decoding="async" sizes="(max-width:600px) 50vw,(max-width:1000px) 33vw,25vw" src="${productPhoto(p)}" alt="${safeText(p.name)}" onerror="imageError(this,${p.id})"></div><div class="product-info"><div class="product-cat">${safeText(p.cat)}</div><h3 role="button" tabindex="0" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${p.id})}">${safeText(p.name)}</h3><div class="product-size">${safeText(p.size)}</div><div class="product-bottom"><span class="price">${rupees(p.price)}</span>${qty?`<div class="qty"><button aria-label="Decrease ${safeText(p.name)}" onclick="changeQty(${p.id},-1)">−</button><span>${qty}</span><button aria-label="Increase ${safeText(p.name)}" onclick="changeQty(${p.id},1)">+</button></div>`:`<button class="add" onclick="changeQty(${p.id},1)">+ Add</button>`}</div></div></article>`}).join("");
+}
+function openProduct(id){
+ const p=getProduct(id);if(!p)return;
+ const related=products.filter(item=>item.id!==p.id&&item.cat===p.cat).slice(0,8);
+ const relatedHtml=related.length?`<h3 class="related-title">You may also like</h3><div class="related-grid">${related.map(item=>`<article class="related-card" onclick="openProduct(${item.id})"><img loading="lazy" src="${productPhoto(item)}" alt="${safeText(item.name)}" onerror="imageError(this,${item.id})"><div><strong>${safeText(item.name)}</strong><small>${safeText(item.size)}</small><small><b>${rupees(item.price)}</b></small><button type="button" onclick="event.stopPropagation();changeQty(${item.id},1)">+ Add to bag</button></div></article>`).join("")}</div>`:'<p class="muted">No related products available yet.</p>';
+ const qty=cart[p.id]||0;
+ $("productDetailContent").innerHTML=`<div class="product-detail-layout"><div><img class="detail-main-image" src="${productPhoto(p)}" alt="${safeText(p.name)}" onerror="imageError(this,${p.id})"></div><div><span class="detail-category">${safeText(p.cat)}</span><h2 class="detail-title" id="detailName">${safeText(p.name)}</h2><div class="detail-size">Pack size: ${safeText(p.size)}</div><div class="detail-price">${rupees(p.price)}</div><p class="detail-description">A useful everyday ${safeText(p.cat.toLowerCase())} essential from DailyMart. Add it to your shopping bag and continue browsing related items in the same category.</p><div class="detail-actions"><div class="qty"><button type="button" aria-label="Decrease quantity" onclick="changeQty(${p.id},-1);refreshProductDetails(${p.id})">−</button><span id="detailQty">${qty}</span><button type="button" aria-label="Increase quantity" onclick="changeQty(${p.id},1);refreshProductDetails(${p.id})">+</button></div><button type="button" class="full-btn" onclick="changeQty(${p.id},1);refreshProductDetails(${p.id})">Add to bag · ${rupees(p.price)}</button></div><p class="muted" style="margin-top:12px">Stock and final availability will be confirmed by the store.</p></div></div>${relatedHtml}`;
+ $("productModal").classList.add("open");$("productModal").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+}
+function refreshProductDetails(id){const p=getProduct(id);if(!p)return;const q=$("detailQty");if(q)q.textContent=cart[id]||0;const btn=$("productDetailContent").querySelector(".detail-actions .full-btn");if(btn)btn.textContent=`Add to bag · ${rupees(p.price)}`;}
+function closeProduct(){$("productModal").classList.remove("open");$("productModal").setAttribute("aria-hidden","true");document.body.style.overflow="";}
+$("productModal").addEventListener("click",e=>{if(e.target===$("productModal"))closeProduct()});
+function changeQty(id,delta){const next=(cart[id]||0)+delta;if(next<=0)delete cart[id];else cart[id]=next;renderProducts();renderCart();if(delta>0)toast("Added to your bag ✦")}
+function renderCart(){
+ const entries=Object.entries(cart).filter(([id,qty])=>qty>0),count=entries.reduce((s,[id,q])=>s+q,0),total=entries.reduce((s,[id,q])=>s+getProduct(id).price*q,0);
+ $("cartCount").textContent=count;$("subtotal").textContent=rupees(total);$("grandTotal").textContent=rupees(total);$("checkoutBtn").disabled=count===0;
+ $("mobileCount").textContent=count;$("mobileTotal").textContent=rupees(total)+" →";$("mobileCart").classList.toggle("hide",count===0);
+ $("cartItems").innerHTML=entries.length?entries.map(([id,qty])=>{const p=getProduct(id);return `<div class="cart-item"><img src="${productPhoto(p)}" alt="${safeText(p.name)}" onerror="imageError(this,${p.id})"><div class="cart-details"><strong>${safeText(p.name)}</strong><small>${safeText(p.size)} · ${rupees(p.price)} each</small><div class="qty" style="width:max-content;margin-top:8px"><button onclick="changeQty(${p.id},-1)">−</button><span>${qty}</span><button onclick="changeQty(${p.id},1)">+</button></div></div><div class="cart-right"><strong>${rupees(p.price*qty)}</strong><br><button class="remove" onclick="changeQty(${p.id},-${qty})">Remove</button></div></div>`}).join(""):'<div class="empty"><div style="font-size:38px">🛍️</div>Your bag is waiting.<br>Add products to start shopping.</div>';
+}
+let searchScrollTimer;
+$("search").addEventListener("input",e=>{
+ search=e.target.value.trim();
+ renderProducts();
+ clearTimeout(searchScrollTimer);
+ if(search){
+  searchScrollTimer=setTimeout(()=>$("products").scrollIntoView({behavior:"smooth",block:"start"}),450);
+ }
+});
+$("categories").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
+function scrollCart(){$("cart").scrollIntoView({behavior:"smooth"})}
+const USERS_KEY="dailymart_demo_users_v1",SESSION_KEY="dailymart_demo_session_v1";
+function readUsers(){try{const d=JSON.parse(localStorage.getItem(USERS_KEY)||"[]");return Array.isArray(d)?d:[]}catch{return[]}}
+async function hashPassword(password){if(!window.crypto||!crypto.subtle||!window.TextEncoder)throw new Error("Password hashing is unavailable. Please open this demo using localhost.");const bytes=new TextEncoder().encode(password),hash=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("")}
+function normalizePhone(value){const digits=String(value||"").replace(/\D/g,""),ten=digits.length===12&&digits.startsWith("91")?digits.slice(2):digits;return /^[6-9]\d{9}$/.test(ten)?ten:""}
+function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("loginTab").classList.toggle("active",!signup);$("signupTab").classList.toggle("active",signup);$("nameField").classList.toggle("hidden",!signup);$("emailField").classList.toggle("hidden",!signup);$("confirmField").classList.toggle("hidden",!signup);$("fullName").required=signup;$("phone").required=true;$("email").required=false;$("confirmPassword").required=signup;$("password").value="";$("confirmPassword").value="";$("password").autocomplete=signup?"new-password":"current-password";$("authHeading").textContent=signup?"Create your account":"Welcome back!";$("authDescription").textContent=signup?"Register with your mobile number. Email is optional.":"Log in using your registered mobile number.";$("authSubmit").textContent=signup?"Create account":"Login"}
+function openAuth(mode="login"){setAuthMode(mode);$("authModal").classList.add("open")}function closeAuth(){$("authModal").classList.remove("open")}
+function togglePassword(id,b){const i=$(id);i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Show":"Hide"}
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("email").value.trim().toLowerCase(),phone=normalizePhone($("phone").value),password=$("password").value,users=readUsers(),submit=$("authSubmit");if(password.length<8){toast("Password must be at least 8 characters.");return}if(!phone){toast("Enter a valid 10-digit Indian mobile number.");return}submit.disabled=true;submit.textContent="Please wait...";
+ try{const passwordHash=await hashPassword(password);if(authMode==="signup"){const name=$("fullName").value.trim(),confirm=$("confirmPassword").value;if(!name){toast("Enter your full name.");return}if(password!==confirm){toast("Passwords do not match.");return}if(users.some(u=>normalizePhone(u.phone)===phone)){toast("This mobile number is already registered. Please log in.");setAuthMode("login");return}if(email&&users.some(u=>u.email&&u.email.toLowerCase()===email)){toast("This email is already used.");return}const user={id:Date.now().toString(),name,email,phone,passwordHash};users.push(user);localStorage.setItem(USERS_KEY,JSON.stringify(users));currentUser={id:user.id,name:user.name,email:user.email||"",phone:user.phone};localStorage.setItem(SESSION_KEY,JSON.stringify(currentUser));updateAccount();closeAuth();$("authForm").reset();toast("Account created successfully!")}else{const user=users.find(u=>normalizePhone(u.phone)===phone);if(!user||user.passwordHash!==passwordHash){toast("Incorrect mobile number or password.");return}currentUser={id:user.id,name:user.name,email:user.email||"",phone:user.phone};localStorage.setItem(SESSION_KEY,JSON.stringify(currentUser));updateAccount();closeAuth();$("authForm").reset();toast("Login successful. Welcome!")}}
+ catch(err){toast(err.message||"Something went wrong.")}finally{submit.disabled=false;submit.textContent=authMode==="signup"?"Create account":"Login"}});
+function updateAccount(){$("accountButton").textContent=currentUser?"♙ My account":"♙ Login";$("accountCard").classList.toggle("show",!!currentUser);if(currentUser){$("welcomeName").textContent=currentUser.name;$("welcomeEmail").textContent=currentUser.email||currentUser.phone||"";$("customerName").value=currentUser.name;$("customerPhone").value=currentUser.phone||""}}
+function logout(){localStorage.removeItem(SESSION_KEY);currentUser=null;updateAccount();toast("You have logged out.")}
+function loadSession(){try{const saved=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");if(saved&&saved.id&&saved.phone){const u=readUsers().find(u=>u.id===saved.id&&normalizePhone(u.phone)===normalizePhone(saved.phone));if(u)currentUser={id:u.id,name:u.name,email:u.email||"",phone:u.phone};else localStorage.removeItem(SESSION_KEY)}}catch{localStorage.removeItem(SESSION_KEY)}updateAccount()}
+$("accountButton").addEventListener("click",()=>{if(currentUser)$("accountCard").scrollIntoView({behavior:"smooth",block:"center"});else openAuth("login")});
+$("authModal").addEventListener("click",e=>{if(e.target===$("authModal"))closeAuth()});
+function checkout(){if(!Object.keys(cart).length){toast("Your bag is empty.");return}if(!currentUser){toast("Please log in or create an account first.");openAuth("login");return}$("checkoutModal").classList.add("open")}
+function closeCheckout(){$("checkoutModal").classList.remove("open")}
+$("checkoutModal").addEventListener("click",e=>{if(e.target===$("checkoutModal"))closeCheckout()});
+$("getLocationBtn").addEventListener("click",()=>{
+ const button=$("getLocationBtn"),status=$("locationStatus");if(!navigator.geolocation){status.textContent="GPS is not supported. Enter your address manually.";toast("GPS is not supported.");return}
+ button.disabled=true;button.textContent="Getting location…";status.textContent="Please allow location access in your browser.";
+ navigator.geolocation.getCurrentPosition(pos=>{const latitude=pos.coords.latitude,longitude=pos.coords.longitude;customerLocation={latitude,longitude,accuracy:Math.round(pos.coords.accuracy),mapsUrl:`https://www.google.com/maps?q=${latitude},${longitude}`};status.textContent=`Location added (accuracy about ${customerLocation.accuracy} metres). A Google Maps link will be sent with your order.`;button.textContent="✓ Location added";button.disabled=false;toast("Current location added.")},err=>{customerLocation=null;const messages={1:"Location permission denied. Allow access or enter your address manually.",2:"Location could not be determined. Try again.",3:"Location request timed out. Please try again."};status.textContent=messages[err.code]||"Could not get location. Enter your address manually.";button.textContent="📍 Try location again";button.disabled=false},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+});
+$("deliveryType").addEventListener("change",()=>{const delivery=$("deliveryType").value==="Home delivery";$("address").required=delivery;$("addressRequiredMark").textContent=delivery?"*":"(optional)";$("addressHelp").textContent=delivery?"Required for home delivery. You can also share your GPS location below.":"Optional for store pickup."});
+$("checkoutForm").addEventListener("submit",e=>{e.preventDefault();const phone=STORE_WHATSAPP.replace(/\D/g,"");if(!/^\d{10,15}$/.test(phone)){toast("Update STORE_WHATSAPP with the store's WhatsApp number.");return}const name=$("customerName").value.trim(),customerPhone=$("customerPhone").value.trim(),deliveryType=$("deliveryType").value,address=$("address").value.trim(),notes=$("notes").value.trim();if(deliveryType==="Home delivery"&&!address){toast("Enter your delivery address.");return}
+ const entries=Object.entries(cart).filter(([id,q])=>q>0),items=entries.map(([id,qty])=>{const p=getProduct(id);return `• ${p.name} (${p.size}) x ${qty} = ${rupees(p.price*qty)}`}),total=entries.reduce((s,[id,q])=>s+getProduct(id).price*q,0);
+ const locationLines=customerLocation?[`GPS coordinates: ${customerLocation.latitude}, ${customerLocation.longitude}`,`Google Maps location: ${customerLocation.mapsUrl}`,`GPS accuracy: approximately ${customerLocation.accuracy} metres`]:["GPS location: Not shared"];
+ const message=["🛍️ *NEW DAILYMART ORDER*","",`Customer: ${name}`,`Phone: ${customerPhone}`,`Order method: ${deliveryType}`,`Delivery address: ${address||(deliveryType==="Store pickup"?"Store pickup":"Not provided")}`,...locationLines,"","*Items:*",...items,"",`*Items subtotal: ${rupees(total)}*`,"Delivery charge: To be confirmed",`Notes: ${notes||"None"}`,"","Please confirm stock, final prices and delivery arrangements."].join("\n");
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener");closeCheckout();
+});
+let toastTimer;function toast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2800)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();closeCheckout();closeProduct()}});
+$("year").textContent=new Date().getFullYear();loadSession();renderProducts();renderCart();
+</script>
+</body>
+</html>
